@@ -41,7 +41,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Score"
+                    "$ref": "#/components/schemas/Score_"
                   }
                 }
               },
@@ -49,7 +49,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Score"
+                    "$ref": "#/components/schemas/Score_"
                   }
                 }
               },
@@ -57,7 +57,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Score"
+                    "$ref": "#/components/schemas/Score_"
                   }
                 }
               }
@@ -171,17 +171,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/Score"
+                  "$ref": "#/components/schemas/Score_"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Score"
+                  "$ref": "#/components/schemas/Score_"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Score"
+                  "$ref": "#/components/schemas/Score_"
                 }
               }
             }
@@ -427,7 +427,40 @@
         },
         "additionalProperties": false
       },
-      "Measurable": {
+      "MeasurableOrder": {
+        "type": "object",
+        "properties": {
+          "Id": {
+            "type": "string",
+            "nullable": true
+          },
+          "Type": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          },
+          "ScorecardId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "MeasurableId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "Ordering": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "Key": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Measurable_": {
         "type": "object",
         "properties": {
           "Name": {
@@ -541,39 +574,6 @@
         },
         "additionalProperties": false
       },
-      "MeasurableOrder": {
-        "type": "object",
-        "properties": {
-          "Id": {
-            "type": "string",
-            "nullable": true
-          },
-          "Type": {
-            "type": "string",
-            "nullable": true,
-            "readOnly": true
-          },
-          "ScorecardId": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "MeasurableId": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "Ordering": {
-            "type": "integer",
-            "format": "int32",
-            "nullable": true
-          },
-          "Key": {
-            "type": "string",
-            "nullable": true,
-            "readOnly": true
-          }
-        },
-        "additionalProperties": false
-      },
       "NameId": {
         "type": "object",
         "properties": {
@@ -607,7 +607,7 @@
         },
         "additionalProperties": false
       },
-      "Score": {
+      "Score_": {
         "type": "object",
         "properties": {
           "Id": {
@@ -714,14 +714,14 @@
           "Measurables": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/Measurable"
+              "$ref": "#/components/schemas/Measurable_"
             },
             "nullable": true
           },
           "Scores": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/Score"
+              "$ref": "#/components/schemas/Score_"
             },
             "nullable": true
           },
